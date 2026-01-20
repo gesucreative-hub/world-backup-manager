@@ -1,0 +1,23 @@
+appId: com.mwm.manager
+productName: MINECRAFT Backup Manager
+directories:
+  output: release
+compression: maximum
+files:
+  - dist-electron/**/*
+  - package.json
+  - "!**/*.map"
+win:
+  target:
+    - nsis
+  icon: app/renderer/src/assets/logos/minecraft-world-manager.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createStartMenuShortcut: true
+  createDesktopShortcut: true
+  shortcutName: "MINECRAFT Backup Manager"
+  runAfterFinish: true
+  deleteAppDataOnUninstall: true

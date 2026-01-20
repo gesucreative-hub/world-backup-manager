@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full m-0 p-0;
+  }
+
+  body {
+    @apply bg-canvas text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-200 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-dim;
+  }
+}
+
+@layer components {
+  /* Button base styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 font-medium rounded-btn transition-all duration-200;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-black hover:bg-primary-hover;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent text-foreground-muted hover:bg-surface-100 hover:text-foreground;
+  }
+  
+  .btn-danger {
+    @apply bg-danger-muted text-danger hover:bg-danger hover:text-white;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-full;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-surface rounded-card shadow-card;
+  }
+
+  .card-interactive {
+    @apply bg-surface rounded-card shadow-card hover:bg-surface-100 hover:shadow-card-hover transition-all duration-200;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full;
+  }
+  
+  .badge-primary {
+    @apply bg-primary-muted text-primary;
+  }
+  
+  .badge-muted {
+    @apply bg-surface-200 text-foreground-muted;
+  }
+
+  /* Nav item styles */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-full text-foreground-muted transition-all duration-200 hover:bg-surface-100 hover:text-foreground;
+  }
+
+  .nav-item-active {
+    @apply bg-primary text-black font-medium;
+  }
+}
