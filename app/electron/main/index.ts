@@ -1,5 +1,6 @@
 import { app, BrowserWindow } from 'electron'
 import { join } from 'path'
+import { autoUpdater } from 'electron-updater'
 import { registerPingHandler } from './ipc/ping.ipc'
 import { registerSettingsHandlers } from './ipc/settings.ipc'
 import { registerWorldsHandlers } from './ipc/worlds.ipc'
@@ -43,6 +44,11 @@ function createWindow(): void {
 
 app.whenReady().then(() => {
   createWindow()
+
+  // Check for updates (only in production)
+  if (!process.env['ELECTRON_RENDERER_URL']) {
+    autoUpdater.checkForUpdatesAndNotify()
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

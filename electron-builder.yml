@@ -21,3 +21,7 @@ nsis:
   shortcutName: "MINECRAFT Backup Manager"
   runAfterFinish: true
   deleteAppDataOnUninstall: true
+publish:
+  provider: github
+  owner: gesucreative-hub
+  repo: world-backup-manager
